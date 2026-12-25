@@ -1,0 +1,882 @@
+/* ==================================================
+   INDICE (stesso ordine dell'HTML)
+    0. Base: griglia, testi, titoli e pulsanti comuni
+    1. Header + Hero
+    2. About me
+    3. Elenco progetti
+    4-9. Progetti (stile comune + sfondi + galleria)
+   10. Passioni
+   11. Contatti
+   12. Footer
+   In fondo: mobile
+
+   Nota: clamp(minimo, ideale, massimo) fa crescere il testo con la
+   larghezza dello schermo. Il massimo è la misura del design (1440px).
+   ================================================== */
+
+
+/* ==================================================
+   0. BASE
+   ================================================== */
+html {
+  --menu-intero: 127px;     /* altezza della barra in cima alla pagina */
+  --menu: 67px;             /* altezza della barra mentre si scorre */
+  scroll-behavior: smooth;  /* i link del menu scorrono fino alla sezione */
+  scroll-padding-top: var(--menu);   /* e si fermano sotto la barra */
+}
+
+body {
+  margin: 0;
+  padding-top: var(--menu-intero);   /* posto per la barra, che è fissa */
+  font-family: "Merriweather Sans", Helvetica, sans-serif;
+  font-size: clamp(16px, 1.6vw, 23px);
+  line-height: 1.52;
+  color: #ffffff;
+  background-color: #ffffff;  /* si vede negli spazi tra i progetti */
+}
+
+/* griglia come nel design: 1440px, margini da 30px, 20px tra le colonne */
+.container-fluid {
+  max-width: 1440px;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.row {
+  --bs-gutter-x: 20px;
+}
+
+h1, h2, h3 {
+  font-family: "Momo Trust Display", Helvetica, sans-serif;
+  font-weight: 400;
+}
+
+p {
+  margin: 0 0 35px 0;
+}
+
+/* scritta piccola sopra ai titoli (About me, Passioni) */
+.titoletto {
+  color: #C76AE4;
+  font-size: clamp(16px, 1.75vw, 25px);
+  line-height: 1.25;
+  margin-bottom: 40px;
+}
+
+/* pulsanti (Guarda i progetti, Invia) */
+.pulsante {
+  display: inline-block;
+  border: 0;
+  border-radius: 40px;
+  color: #000000;
+  font-family: inherit;
+  font-size: clamp(16px, 1.53vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pulsante-viola {
+  background-color: #C43FE5;
+  padding: 17px 34px;
+}
+
+.pulsante-bianco {
+  background-color: #ffffff;
+  padding: 20px 66px;
+}
+
+.pulsante:hover {
+  background-color: #E385FF;
+}
+
+/* contorno per chi naviga con la tastiera */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #E385FF;
+  outline-offset: 3px;
+}
+
+
+/* ENTRATA DEI TESTI di About me e Passioni: arrivano da sinistra in dissolvenza.
+   js/script.js mette "entrata" ai testi e aggiunge "visibile" quando appaiono */
+.entrata {
+  opacity: 0;
+  transform: translateX(-60px);   /* da quanto lontano arrivano */
+}
+
+.entrata.visibile {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+
+/* niente animazione per chi l'ha disattivata nel computer */
+@media (prefers-reduced-motion: reduce) {
+  .entrata,
+  .entrata.visibile {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ==================================================
+   1. HEADER + HERO
+   ================================================== */
+.header {
+  position: fixed;          /* resta in alto durante tutta la visita */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;              /* sopra a tutte le sezioni */
+  background-color: #000000;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  transition: padding 0.3s;
+}
+
+.logo {
+  width: 84px;
+  display: block;
+  margin-left: 7px;
+  transition: width 0.3s;
+}
+
+/* mentre si scorre la barra diventa più sottile (classe messa da js/script.js) */
+.header-sottile {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.header-sottile .logo {
+  width: 44px;
+}
+
+.voce-menu {
+  text-align: center;
+}
+
+.voce-menu a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: clamp(16px, 2.08vw, 30px);
+}
+
+.voce-menu a:hover {
+  color: #E385FF;
+}
+
+/* sopra la foto c'è una sfumatura nera che parte da sinistra */
+.hero {
+  background-color: #000000;
+  background-image:
+    linear-gradient(to right, #000000 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.35) 100%),
+    url("../img/sfondo-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  padding-top: 120px;
+  padding-bottom: 80px;
+  border-bottom: 19px solid #C43FE5;
+}
+
+.hero-title {
+  font-size: clamp(42px, 6.94vw, 100px);
+  line-height: 1.1;
+  margin-bottom: 90px;
+}
+
+
+/* ==================================================
+   2. ABOUT ME
+   ================================================== */
+.about {
+  background-color: #000000;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+    url("../img/sfondo-about.jpg");
+  background-size: cover;
+  background-position: center;
+  padding-top: 200px;
+  padding-bottom: 107px;
+}
+
+.about p:last-child {
+  margin-bottom: 0;
+}
+
+.titolo-about {
+  font-size: clamp(32px, 4.17vw, 60px);
+  line-height: 1.1;
+  max-width: 8em;           /* manda a capo dopo "Vogliamo" */
+  margin-bottom: 59px;
+}
+
+
+/* ==================================================
+   3. ELENCO PROGETTI
+   ================================================== */
+.progetti {
+  background-color: #333333;
+  padding-top: 146px;
+  padding-bottom: 222px;
+  margin-bottom: 21px;      /* spazio bianco prima dei progetti */
+}
+
+.titolo-elenco {
+  color: #C43FE5;
+  font-size: clamp(34px, 6.94vw, 100px);
+  line-height: 1.3;
+  text-align: center;
+  margin-bottom: 155px;
+}
+
+.lista-progetti {
+  font-family: "Momo Trust Display", Helvetica, sans-serif;
+  font-size: clamp(20px, 4.17vw, 60px);
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;      /* ogni progetto resta su una riga */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista-progetti a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+/* il titolo si illumina di viola solo al passaggio del cursore */
+.lista-progetti a:hover,
+.lista-progetti a:focus-visible {
+  color: #C43FE5;
+}
+
+.freccia {
+  width: 72%;
+  max-width: 250px;
+  display: block;
+  margin: 0 auto;
+}
+
+.freccia-specchiata {
+  transform: scaleX(-1);    /* stessa immagine, girata dall'altra parte */
+}
+
+.freccia svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: #C43FE5;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+/* la freccia si ridisegna quando appare scorrendo e quando ci passa sopra il cursore:
+   js/script.js aggiunge la classe "si-disegna", prima il filo e poi la punta */
+.da-disegnare path,
+.si-disegna path {
+  stroke-dasharray: 1 2;    /* un tratto lungo quanto tutta la linea */
+}
+
+/* non ancora arrivata sullo schermo: aspetta nascosta */
+.da-disegnare path {
+  stroke-dashoffset: 1.01;
+}
+
+.si-disegna .freccia-filo {
+  animation: disegna 1.4s ease-in-out both;
+}
+
+.si-disegna .freccia-punta {
+  animation: disegna 0.25s ease-out 1.35s both;
+}
+
+@keyframes disegna {
+  from { stroke-dashoffset: 1.01; }   /* linea nascosta */
+  to   { stroke-dashoffset: 0; }      /* linea intera */
+}
+
+/* niente animazione per chi l'ha disattivata nel computer */
+@media (prefers-reduced-motion: reduce) {
+  .da-disegnare path,
+  .si-disegna path {
+    stroke-dasharray: none;
+    animation: none !important;
+  }
+}
+
+
+/* ==================================================
+   4-9. PROGETTI
+   stile comune a tutti e sei
+   ================================================== */
+
+/* FASCICOLO: ogni progetto si ferma in alto e quello dopo gli sale sopra.
+   Ognuno si ferma un po' più in basso del precedente, così in alto
+   restano visibili i bordi dei progetti già passati */
+.fascicolo {
+  --linguetta: 26px;        /* quanto si vede di ogni progetto già passato */
+  --pausa: 35vh;            /* quanto si scorre prima che arrivi il successivo */
+}
+
+/* posto di ogni progetto nel fascicolo */
+#urbex      { --posto: 0; }
+#sottoni    { --posto: 1; }
+#waxtone    { --posto: 2; }
+#occhiali   { --posto: 3; }
+#punto-nemo { --posto: 4; }
+#leporello  { --posto: 5; }
+
+.progetto + .progetto {
+  margin-top: var(--pausa);
+}
+
+/* pausa anche sull'ultimo progetto, prima di Passioni */
+.fascicolo::after {
+  content: "";
+  display: block;
+  height: var(--pausa);
+}
+
+.progetto {
+  --fermata: calc(var(--menu) + var(--posto) * var(--linguetta));   /* sotto la barra */
+  position: sticky;
+  /* --altezza arriva da js/script.js: se il progetto è più alto dello schermo
+     si ferma solo quando se ne vede la fine, così si legge tutto */
+  top: min(var(--fermata), 100vh - var(--altezza, 0px));
+  scroll-margin-top: calc(var(--posto) * var(--linguetta));
+  box-sizing: border-box;
+  display: flex;            /* centra il contenuto in altezza */
+  align-items: center;
+  min-height: calc(100vh - var(--fermata));   /* arriva fino in fondo allo schermo */
+  padding-top: 40px;
+  padding-bottom: 40px;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);   /* ombra sul progetto sotto */
+  border-radius: 70px 70px 0 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.titolo-progetto {
+  font-size: clamp(30px, 4.17vw, 60px);
+  line-height: 1.3;
+  margin-bottom: 23px;
+}
+
+.categoria {
+  color: #C76AE4;
+  font-size: clamp(16px, 1.75vw, 25px);
+  line-height: 1.25;
+  margin-bottom: 60px;
+}
+
+.sfondo-grigio .categoria {
+  color: #878787;
+}
+
+.progetto-testo {
+  font-size: clamp(16px, 1.95vw, 28px);
+  line-height: 1.43;
+  margin-bottom: 0;
+}
+
+/* sfondi: sopra ogni texture c'è una sfumatura quasi coprente.
+   Il numero finale (0.85, 0.97...) dice quanto copre:
+   se lo abbassi la texture si vede di più */
+#urbex {
+  background-image:
+    radial-gradient(ellipse closest-side, rgba(114, 0, 142, 0.85), rgba(66, 2, 82, 0.85)),
+    url("../img/sfondo-urbex.jpg");
+}
+
+#sottoni {
+  background-image:
+    radial-gradient(ellipse closest-side, rgba(103, 103, 103, 0.97), rgba(51, 51, 51, 0.97)),
+    url("../img/sfondo-sottoni.jpg");
+}
+
+#waxtone {
+  background-image:
+    radial-gradient(ellipse closest-side, rgba(114, 0, 142, 0.9), rgba(66, 2, 82, 0.9)),
+    url("../img/sfondo-waxtone.jpg");
+}
+
+#occhiali {
+  background-image:
+    radial-gradient(ellipse closest-side, rgba(103, 103, 103, 0.95), rgba(51, 51, 51, 0.95)),
+    url("../img/sfondo-occhiali.jpg");
+}
+
+#punto-nemo {
+  background-image:
+    radial-gradient(ellipse closest-side, rgba(114, 0, 142, 0.95), rgba(66, 2, 82, 0.95)),
+    url("../img/sfondo-punto-nemo.jpg");
+}
+
+#leporello {
+  background-image:
+    radial-gradient(ellipse closest-side, rgba(103, 103, 103, 0.9), rgba(51, 51, 51, 0.9)),
+    url("../img/sfondo-leporello.jpg");
+}
+
+/* galleria: le immagini stanno in fila su un "nastro" che scorre,
+   quello che esce dal riquadro non si vede */
+.galleria {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* sugli schermi bassi la galleria si stringe, così il progetto ci sta tutto:
+   210px = 5 linguette + spazio sopra e sotto, più la barra del menu */
+@media (min-width: 768px) {
+  .galleria {
+    max-width: calc((100vh - 210px - var(--menu)) * 446 / 626);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #waxtone .galleria,
+  #occhiali .galleria {
+    max-width: none;        /* foto orizzontali: ci stanno già */
+  }
+
+  /* anche i testi tengono conto dell'altezza dello schermo (vh) */
+  .titolo-progetto {
+    font-size: clamp(30px, min(4.17vw, 7vh), 60px);
+  }
+
+  .progetto-testo {
+    font-size: clamp(16px, min(1.95vw, 3.2vh), 28px);
+  }
+
+  .categoria {
+    margin-bottom: min(60px, 5vh);
+  }
+}
+
+.galleria-nastro {
+  display: flex;
+  transition: transform 0.6s ease;   /* durata dello scorrimento */
+}
+
+.galleria-img {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 446 / 626;
+  object-fit: cover;
+}
+
+/* freccetta nascosta sulla prima e sull'ultima immagine */
+.freccetta.nascosta {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* foto orizzontali, ritagliate in proporzione come nel design */
+#waxtone .galleria-img {
+  aspect-ratio: 446 / 373;
+}
+
+#occhiali .galleria-img {
+  aspect-ratio: 446 / 359;
+}
+
+.freccetta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(36px, 3.4vw, 49px);
+  height: clamp(36px, 3.4vw, 49px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  transition: opacity 0.3s, visibility 0.3s, background-color 0.3s;
+}
+
+
+.freccetta:hover {
+  background-color: #8D00B1;
+}
+
+.freccetta-sinistra {
+  left: 5%;
+}
+
+.freccetta-destra {
+  right: 5%;
+}
+
+/* la punta della freccetta: un quadratino ruotato con due soli bordi */
+.freccetta::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28%;
+  height: 28%;
+  border-top: 4px solid rgba(255, 255, 255, 0.7);
+  border-right: 4px solid rgba(255, 255, 255, 0.7);
+}
+
+.freccetta-destra::before {
+  transform: translate(-65%, -50%) rotate(45deg);
+}
+
+.freccetta-sinistra::before {
+  transform: translate(-35%, -50%) rotate(-135deg);
+}
+
+
+/* ==================================================
+   10. PASSIONI
+   ================================================== */
+.passioni {
+  background-color: #72008E;
+  background-image:
+    linear-gradient(rgba(114, 0, 142, 0.65), rgba(114, 0, 142, 0.65)),
+    url("../img/sfondo-passioni.jpg");
+  background-size: cover;
+  background-position: center;
+  padding-top: 122px;
+  padding-bottom: 189px;
+}
+
+.passioni .titoletto {
+  color: #E385FF;
+}
+
+.titolo-passioni {
+  font-size: clamp(32px, 5.55vw, 80px);
+  line-height: 1.3;
+  margin-bottom: 78px;
+}
+
+.passioni-testo {
+  padding-right: 38px;      /* spazio tra i due testi affiancati */
+  margin-bottom: 0;
+}
+
+
+/* ==================================================
+   11. CONTATTI
+   ================================================== */
+.contatti {
+  background-color: #333333;
+  padding-top: 69px;
+  padding-bottom: 80px;
+}
+
+.contatti-domanda {
+  font-size: clamp(30px, 4.86vw, 70px);
+  line-height: 1.3;
+  text-align: center;
+  margin-bottom: 76px;
+}
+
+.contatti-invito {
+  font-size: clamp(32px, 4.17vw, 60px);
+  line-height: 1.3;
+  margin-bottom: 63px;
+}
+
+.contatti label {
+  display: block;
+  font-size: clamp(16px, 1.39vw, 20px);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.contatti input,
+.contatti textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 23px;
+  background-color: #ffffff;
+  color: #333333;
+  font-family: inherit;
+  font-size: clamp(16px, 1.39vw, 20px);
+  line-height: 1.3;
+  padding: 21px 27px;
+  margin-bottom: 32px;
+}
+
+.contatti textarea {
+  height: 205px;
+  resize: vertical;
+}
+
+.contatti ::placeholder {
+  color: #6E6E6E;
+  opacity: 1;
+}
+
+
+/* ==================================================
+   12. FOOTER
+   ================================================== */
+.footer {
+  background-color: #000000;
+  font-family: "Convergence", Helvetica, sans-serif;
+  font-size: clamp(16px, 1.39vw, 20px);
+  line-height: 1.25;
+  padding-top: 22px;
+  padding-bottom: 14px;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-info {
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding: 0;
+}
+
+.footer-info li {
+  margin-bottom: 32px;
+}
+
+.footer-logo {
+  width: 100%;
+  max-width: 214px;
+  display: block;
+}
+
+.footer-voce {
+  color: #E385FF;
+  text-align: center;
+}
+
+
+/* ==================================================
+   MOBILE: sotto i 768px le colonne vanno una sotto l'altra
+   ================================================== */
+@media (max-width: 767px) {
+  html {
+    --menu-intero: 60px;
+    --menu: 60px;
+  }
+
+  .container-fluid {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  p {
+    margin-bottom: 25px;
+  }
+
+  /* menu: le voci sono nascoste finché non si preme il pulsante */
+  .header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .logo,
+  .header-sottile .logo {
+    width: 32px;
+    margin-left: 0;
+  }
+
+  .menu-pulsante {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: 0 -8px 0 auto;
+    padding: 8px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .menu-pulsante span {
+    display: block;
+    height: 3px;
+    margin: 5px 0;
+    border-radius: 3px;
+    background-color: #E385FF;
+  }
+
+  .voce-menu {
+    display: none;
+    text-align: left;
+  }
+
+  .menu-aperto .voce-menu {
+    display: block;
+  }
+
+  .voce-menu a {
+    display: block;
+    padding: 12px 0;
+    border-top: 2px solid #C43FE5;
+    font-size: 20px;
+  }
+
+  /* hero come nel design smartphone: titolo stretto a sinistra,
+     foto spostata a destra così il viso resta libero */
+  .hero {
+    min-height: 488px;      /* 480 + 8 di linea viola */
+    box-sizing: border-box;
+    padding-top: 90px;
+    padding-bottom: 40px;
+    border-bottom-width: 8px;
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.18)),
+      url("../img/sfondo-hero.jpg");
+    background-size: cover, auto 116.67%;
+    background-position: center, 57.8% bottom;
+  }
+
+  .hero .container-fluid {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .hero-title {
+    font-size: 42px;
+    line-height: 48px;
+    max-width: 203px;       /* manda a capo su cinque righe */
+    margin-bottom: 42px;
+  }
+
+  .hero .pulsante {
+    padding: 8px 12px 9px;
+  }
+
+  .about,
+  .progetti,
+  .passioni,
+  .contatti {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .titoletto,
+  .titolo-about,
+  .titolo-passioni {
+    margin-bottom: 16px;
+  }
+
+  .progetti {
+    margin-bottom: 12px;
+  }
+
+  .titolo-elenco {
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+
+  .lista-progetti {
+    line-height: 1.7;
+  }
+
+  .freccia {
+    width: 100%;
+    max-width: 65px;
+  }
+
+  .fascicolo {
+    --linguetta: 16px;
+    --pausa: 15vh;
+  }
+
+  .progetto {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    border-radius: 36px 36px 0 0;
+  }
+
+  .titolo-progetto {
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .categoria {
+    color: #E385FF;
+    margin-bottom: 24px;
+  }
+
+  .sfondo-grigio .categoria {
+    color: #D0D0D0;         /* più chiaro: in piccolo il grigio non si legge */
+  }
+
+  .progetto-testo {
+    line-height: 1.56;
+    margin-bottom: 24px;
+  }
+
+  .freccetta-sinistra {
+    left: 10px;
+  }
+
+  .freccetta-destra {
+    right: 10px;
+  }
+
+  .freccetta::before {
+    border-width: 3px 3px 0 0;
+  }
+
+  .passioni-testo {
+    padding-right: 0;
+    margin-bottom: 16px;
+  }
+
+  .contatti-domanda,
+  .contatti-invito {
+    margin-bottom: 32px;
+  }
+
+  .contatti label {
+    margin-bottom: 8px;
+  }
+
+  .contatti input,
+  .contatti textarea {
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .contatti textarea {
+    height: 140px;
+  }
+
+  .pulsante-bianco {
+    width: 100%;
+    padding: 16px;
+  }
+}
+
+/* footer su mobile e tablet: il menu va sotto a info e logo */
+@media (max-width: 991px) {
+  .footer-voce {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    white-space: nowrap;    /* "About me" resta su una riga */
+  }
+
+  .footer-logo {
+    max-width: 140px;
+  }
+}

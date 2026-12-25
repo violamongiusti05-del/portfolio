@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <title>Esercitazione ONE Creativa</title>
+    <meta charset="utf-8">
+
+    <!-- meta viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Fonts: Merriweather Sans (paragrafi, titoletti e menu), Momo Trust Display (titoli), Convergence (footer) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Convergence&family=Momo+Trust+Display&family=Merriweather+Sans:wght@300;400;700&display=swap">
+
+    <!-- bootstrap grid -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap-grid.css">
+
+    <!-- foglio di stile -->
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+  </head>
+
+  <!--
+    INDICE DELLE SEZIONI
+     1. Header + Hero
+     2. About me
+     3. Elenco progetti
+     4. Progetto: Manifesto Urbex
+     5. Progetto: Tappeti Sottoni
+     6. Progetto: Tappi in cera Waxtone
+     7. Progetto: Render occhiali veloci
+     8. Progetto: Rivista Punto Nemo
+     9. Progetto: Leporello Epist. VI 16
+    10. Passioni
+    11. Contatti
+    12. Footer
+  -->
+  <body>
+
+    <!-- ==================================================
+         1. HEADER + HERO
+         ================================================== -->
+
+    <!-- HEADER: logo 1 colonna + 2 vuote + 4 voci da 2 colonne.
+         Su mobile le voci si aprono con il pulsante a tre linee -->
+    <header class="header">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+
+          <div class="col-6 col-md-1">
+            <a href="#"><img class="logo" src="img/logo-vm.svg" alt="Logo Viola Mongiusti"></a>
+          </div>
+
+          <div class="col-6 d-md-none">
+            <button class="menu-pulsante" type="button" aria-label="Apri il menu" aria-expanded="false">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+
+          <div class="col-12 col-md-2 offset-md-2 voce-menu"><a href="#contatti">Contatti</a></div>
+          <div class="col-12 col-md-2 voce-menu"><a href="#about">About me</a></div>
+          <div class="col-12 col-md-2 voce-menu"><a href="#progetti">Progetti</a></div>
+          <div class="col-12 col-md-2 voce-menu"><a href="#passioni">Passioni</a></div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO: titolo 5 colonne, le altre 7 restano vuote e si vede la foto -->
+    <section class="hero">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 col-md-5">
+            <h1 class="hero-title">Arte e design risiedono in ogni cosa</h1>
+            <a class="pulsante pulsante-viola" href="#progetti">Guarda i progetti</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- fine HEADER + HERO -->
+
+
+    <!-- ==================================================
+         2. ABOUT ME
+         testo 6 colonne sopra la foto a tutta larghezza (la foto è nel CSS)
+         ================================================== -->
+    <section class="about" id="about">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 col-md-6">
+            <p class="titoletto">About me</p>
+            <h2 class="titolo-about">Vogliamo conoscerci?</h2>
+            <p>Mi chiamo Viola, sono una studentessa di <strong>design</strong> presso l’università degli studi di San Marino. Mi piace creare e progettare nuovi prodotti e provare nuove idee e tecniche di sperimentazione soprattutto tramite software.</p>
+            <p>Ho deciso di intraprendere questo percorso di studi per dare sfogo alla mia <strong>creatività e immaginazione.</strong> Tuttora tramite corsi imparo sempre nuove tecniche e nozioni che mi permettono di crescere come designer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- fine ABOUT ME -->
+
+
+    <!-- ==================================================
+         3. ELENCO PROGETTI
+         titolo 12 colonne, poi freccia 3 + lista 6 + freccia 3
+         ================================================== -->
+    <section class="progetti" id="progetti">
+      <div class="container-fluid">
+
+        <!-- riga 1: titolo -->
+        <div class="row">
+          <div class="col-12">
+            <h2 class="titolo-elenco">Scopri i miei progetti!</h2>
+          </div>
+        </div>
+
+        <!-- riga 2: lista tra le due frecce (ogni voce porta alla sezione del progetto) -->
+        <div class="row gx-0 align-items-center">
+          <div class="col-2 col-md-3">
+            <div class="freccia">
+              <svg viewBox="0 0 243 500" aria-hidden="true">
+                <path class="freccia-filo" pathLength="1" d="M205.1 6.0 C200.2 7.7 185.2 12.2 175.4 16.0 C165.7 19.7 156.0 23.8 146.6 28.3 C137.1 32.9 127.9 37.8 118.9 43.3 C109.9 48.7 101.1 54.6 92.8 61.0 C84.4 67.3 76.2 74.2 68.6 81.5 C61.0 88.8 53.7 96.6 47.1 104.9 C40.5 113.2 34.3 121.9 29.0 131.2 C23.7 140.4 18.9 150.1 15.3 160.1 C11.7 170.2 8.7 180.8 7.3 191.3 C5.9 201.9 5.5 213.0 6.8 223.6 C8.1 234.1 10.8 245.0 15.4 254.5 C19.9 263.9 26.3 273.4 34.0 280.2 C41.6 286.9 51.6 292.8 61.3 295.1 C71.0 297.4 82.9 297.3 92.1 293.9 C101.4 290.6 111.3 283.3 116.9 275.1 C122.5 266.9 126.1 254.7 125.7 244.8 C125.3 234.8 120.7 222.9 114.4 215.3 C108.2 207.6 97.7 201.2 88.1 198.8 C78.6 196.3 66.8 197.3 57.4 200.5 C47.9 203.7 38.5 210.5 31.5 218.0 C24.5 225.5 19.0 235.6 15.4 245.5 C11.8 255.3 10.2 266.5 10.0 277.1 C9.7 287.7 11.4 298.8 14.0 309.1 C16.5 319.4 20.7 329.6 25.5 339.1 C30.2 348.5 36.2 357.6 42.7 366.0 C49.2 374.3 56.5 382.1 64.2 389.3 C71.9 396.5 80.3 403.0 89.0 409.0 C97.6 414.9 106.8 420.3 116.1 425.0 C125.4 429.7 135.1 433.8 145.0 437.3 C154.8 440.8 164.9 443.7 175.0 446.1 C185.2 448.4 195.5 450.1 205.8 451.3 C216.2 452.4 231.8 452.7 237.0 453.0"/>
+                <path class="freccia-punta" pathLength="1" d="M237 453 L204 413.5"/>
+                <path class="freccia-punta" pathLength="1" d="M237 453 L204 492.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="col-8 col-md-6">
+            <ul class="lista-progetti">
+              <li><a href="#urbex">Manifesto Urbex</a></li>
+              <li><a href="#sottoni">Tappeti Sottoni</a></li>
+              <li><a href="#waxtone">Tappi in cera Waxtone</a></li>
+              <li><a href="#occhiali">Render occhiali veloci</a></li>
+              <li><a href="#punto-nemo">Rivista Punto Nemo</a></li>
+              <li><a href="#leporello">Leporello Epist. VI 16</a></li>
+            </ul>
+          </div>
+          <div class="col-2 col-md-3">
+            <div class="freccia freccia-specchiata">
+              <svg viewBox="0 0 243 500" aria-hidden="true">
+                <path class="freccia-filo" pathLength="1" d="M205.1 6.0 C200.2 7.7 185.2 12.2 175.4 16.0 C165.7 19.7 156.0 23.8 146.6 28.3 C137.1 32.9 127.9 37.8 118.9 43.3 C109.9 48.7 101.1 54.6 92.8 61.0 C84.4 67.3 76.2 74.2 68.6 81.5 C61.0 88.8 53.7 96.6 47.1 104.9 C40.5 113.2 34.3 121.9 29.0 131.2 C23.7 140.4 18.9 150.1 15.3 160.1 C11.7 170.2 8.7 180.8 7.3 191.3 C5.9 201.9 5.5 213.0 6.8 223.6 C8.1 234.1 10.8 245.0 15.4 254.5 C19.9 263.9 26.3 273.4 34.0 280.2 C41.6 286.9 51.6 292.8 61.3 295.1 C71.0 297.4 82.9 297.3 92.1 293.9 C101.4 290.6 111.3 283.3 116.9 275.1 C122.5 266.9 126.1 254.7 125.7 244.8 C125.3 234.8 120.7 222.9 114.4 215.3 C108.2 207.6 97.7 201.2 88.1 198.8 C78.6 196.3 66.8 197.3 57.4 200.5 C47.9 203.7 38.5 210.5 31.5 218.0 C24.5 225.5 19.0 235.6 15.4 245.5 C11.8 255.3 10.2 266.5 10.0 277.1 C9.7 287.7 11.4 298.8 14.0 309.1 C16.5 319.4 20.7 329.6 25.5 339.1 C30.2 348.5 36.2 357.6 42.7 366.0 C49.2 374.3 56.5 382.1 64.2 389.3 C71.9 396.5 80.3 403.0 89.0 409.0 C97.6 414.9 106.8 420.3 116.1 425.0 C125.4 429.7 135.1 433.8 145.0 437.3 C154.8 440.8 164.9 443.7 175.0 446.1 C185.2 448.4 195.5 450.1 205.8 451.3 C216.2 452.4 231.8 452.7 237.0 453.0"/>
+                <path class="freccia-punta" pathLength="1" d="M237 453 L204 413.5"/>
+                <path class="freccia-punta" pathLength="1" d="M237 453 L204 492.5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- fine ELENCO PROGETTI -->
+
+
+    <!-- ==================================================
+         I 6 PROGETTI (sezioni 4-9) hanno tutti la stessa struttura:
+         1 colonna vuota + testo 5 colonne + 1 vuota + galleria 4 colonne.
+         Nella galleria si vede solo l'immagine con la classe "attiva":
+         le freccette (js/script.js) la spostano su quella dopo o prima.
+         Per aggiungere un'immagine basta copiare una riga <img class="galleria-img">
+         ================================================== -->
+
+
+    <!-- FASCICOLO: contiene i 6 progetti, che scorrendo si sovrappongono uno sull'altro -->
+    <div class="fascicolo">
+
+    <!-- ==================================================
+         4. PROGETTO: MANIFESTO URBEX (sfondo viola)
+         ================================================== -->
+    <section class="progetto sfondo-viola" id="urbex">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+
+          <div class="col-12 col-md-5 offset-md-1">
+            <h3 class="titolo-progetto">Manifesto Urbex</h3>
+            <p class="categoria">Graphic Design</p>
+            <p class="progetto-testo">“<strong>Urbex</strong>” è un manifesto ispirato al neologismo urbex, ovvero l'esplorazione di strutture abbandonate e in decomposizione. Il manifesto è stato concepito come un <strong>labirinto</strong> con un inizio e una fine, creando un gioco tra il progettista del poster e l'osservatore.</p>
+          </div>
+
+          <div class="col-12 col-md-4 offset-md-1">
+            <div class="galleria">
+              <img class="galleria-img attiva" src="img/manifesto urbex 1.jpg" alt="Manifesto Urbex in bianco e nero, a forma di labirinto">
+              <img class="galleria-img" src="img/manifesto urbex 2.jpg" alt="Manifesto Urbex in blu e magenta, a forma di labirinto">
+              <img class="galleria-img" src="img/Manifesto urbex 3.jpg" alt="Manifesto Urbex rosso e blu, a forma di labirinto">
+              <img class="galleria-img" src="img/Manifesto urbex 4.jpg" alt="Manifesto Urbex arancione e verde, a forma di labirinto">
+              <img class="galleria-img" src="img/Manifesto urbex 5.jpg" alt="Manifesto Urbex giallo e viola, a forma di labirinto">
+              <button class="freccetta freccetta-sinistra" type="button" aria-label="Immagine precedente"></button>
+              <button class="freccetta freccetta-destra" type="button" aria-label="Immagine successiva"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- fine MANIFESTO URBEX -->
+
+
+    <!-- ==================================================
+         5. PROGETTO: TAPPETI SOTTONI (sfondo grigio)
+         ================================================== -->
+    <section class="progetto sfondo-grigio" id="sottoni">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+
+          <div class="col-12 col-md-5 offset-md-1">
+            <h3 class="titolo-progetto">Tappeti Sottoni</h3>
+            <p class="categoria">Brand identity</p>
+            <p class="progetto-testo">Sottoni è un’azienda che produce <strong>tappeti</strong>. Il nome nasce tra un gioco ironico di parole e la funzione di un tappeto calpestato. I tappeti sono creati tramite un <strong>lettering</strong> che compone la parola “sottoni”, le forme non sono ben definite e le singole lettere tendono a compenetrarsi, creando un ironico effetto di liquefazione.</p>
+          </div>
+
+          <div class="col-12 col-md-4 offset-md-1">
+            <div class="galleria">
+              <img class="galleria-img attiva" src="img/manifesto sottini.png" alt="Manifesto Sottoni con il tappeto in un salotto">
+              <img class="galleria-img" src="img/manifesto sottoni 2.jpg" alt="Manifesto Sottoni con il tappeto visto da vicino">
+              <img class="galleria-img" src="img/manifesto sottoni 3.jpg" alt="Manifesto Sottoni 3">
+              <img class="galleria-img" src="img/manifesto sottoni 4.jpg" alt="Manifesto Sottoni 4">
+              <img class="galleria-img" src="img/manifesto sottoni 5.jpg" alt="Manifesto Sottoni 5">
+              <img class="galleria-img" src="img/manifesto sottoni 6.jpg" alt="Manifesto Sottoni 6">
+              <img class="galleria-img" src="img/manifesto sottoni 7.jpg" alt="Manifesto Sottoni 7">
+              <button class="freccetta freccetta-sinistra" type="button" aria-label="Immagine precedente"></button>
+              <button class="freccetta freccetta-destra" type="button" aria-label="Immagine successiva"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- fine TAPPETI SOTTONI -->
+
+
+    <!-- ==================================================
+         6. PROGETTO: TAPPI IN CERA WAXTONE (sfondo viola)
+         ================================================== -->
+    <section class="progetto sfondo-viola" id="waxtone">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+
+          <div class="col-12 col-md-5 offset-md-1">
+            <h3 class="titolo-progetto">Tappi in cera Waxtone</h3>
+            <p class="categoria">Product Design</p>
+            <p class="progetto-testo">Waxtone è un sistema di <strong>tappi di cera</strong> modulari di diverse forme e strutture progettati per modificare la risposta acustica della chitarra.<br>Le diverse forme ideate infatti smorzano il <strong>suono</strong> naturale della chitarra e ne modificano anche la vibrazione.</p>
+          </div>
+
+          <div class="col-12 col-md-4 offset-md-1">
+            <div class="galleria">
+              <img class="galleria-img attiva" src="img/waxtone 1.jpg" alt="Chitarra suonata con un tappo Waxtone forato">
+              <img class="galleria-img" src="img/waxtone 2.jpg" alt="Chitarra vista da vicino con un tappo Waxtone pieno">
+              <img class="galleria-img" src="img/waxtone 3.JPG" alt="Tappi cera dall'alto">
+              <img class="galleria-img" src="img/waxtone 4.JPG" alt="chitarra e tappo con buco al centro">
+              <img class="galleria-img" src="img/waxtone 5.JPG" alt="Tappi cera obliqui">
+              <button class="freccetta freccetta-sinistra" type="button" aria-label="Immagine precedente"></button>
+              <button class="freccetta freccetta-destra" type="button" aria-label="Immagine successiva"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- fine TAPPI IN CERA WAXTONE -->
+
+
+    <!-- ==================================================
+         7. PROGETTO: RENDER OCCHIALI VELOCI (sfondo grigio)
+         ================================================== -->
+    <section class="progetto sfondo-grigio" id="occhiali">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+
+          <div class="col-12 col-md-5 offset-md-1">
+            <h3 class="titolo-progetto">Render occhiali veloci</h3>
+            <p class="categoria">3D Design</p>
+            <p class="progetto-testo">Render di un paio di <strong>occhiali</strong> veloci realizzato utilizzando il programma <strong>Rhinoceros 3D.</strong><br>Gli occhiali sono stati costruiti tramite fusione e creazioni di <strong>superfici 3D</strong> all’interno del programma.</p>
+          </div>
+
+          <div class="col-12 col-md-4 offset-md-1">
+            <div class="galleria">
+              <img class="galleria-img attiva" src="img/Render occhiali modificati 2.jpg" alt="Render degli occhiali visti di fronte">
+              <img class="galleria-img" src="img/Render occhiali modificati 3.jpg" alt="Render degli occhiali visti da dietro">
+              <img class="galleria-img" src="img/Render occhiali modificati 1.jpg" alt="Render degli occhiali visti da lato">
+              <button class="freccetta freccetta-sinistra" type="button" aria-label="Immagine precedente"></button>
+              <button class="freccetta freccetta-destra" type="button" aria-label="Immagine successiva"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- fine RENDER OCCHIALI VELOCI -->
+
+
+    <!-- ==================================================
+         8. PROGETTO: RIVISTA PUNTO NEMO (sfondo viola)
+         ================================================== -->
+    <section class="progetto sfondo-viola" id="punto-nemo">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+
+          <div class="col-12 col-md-5 offset-md-1">
+            <h3 class="titolo-progetto">Rivista Punto Nemo</h3>
+            <p class="categoria">Editorial Design</p>
+            <p class="progetto-testo">Punto nemo è una <strong>rivista</strong> di divulgazione <strong>astronomica</strong> dedicata all'immensità dell'universo e alla fragile bellezza del nostro pianeta nel vuoto cosmico.<br>La distribuzione del titolo e dei sottotitoli sono distribuite in parti diverse della copertina in modo da ricordare una <strong>costellazione</strong>.</p>
+          </div>
+
+          <div class="col-12 col-md-4 offset-md-1">
+            <div class="galleria">
+              <img class="galleria-img attiva" src="img/copertina 1 punto nemo.jpg" alt="Copertina del numero 1 di Punto Nemo, nebulosa arancione su blu">
+              <img class="galleria-img" src="img/copertina 2 punto nemo.jpg" alt="Copertina del numero 2 di Punto Nemo, razzo rosa su grigio">
+              <img class="galleria-img" src="img/copertina 3 punto nemo.jpg" alt="Copertina del numero 3 di Punto Nemo, occhio rosso su sfondo blu">
+              <button class="freccetta freccetta-sinistra" type="button" aria-label="Immagine precedente"></button>
+              <button class="freccetta freccetta-destra" type="button" aria-label="Immagine successiva"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- fine RIVISTA PUNTO NEMO -->
+
+
+    <!-- ==================================================
+         9. PROGETTO: LEPORELLO EPIST. VI 16 (sfondo grigio)
+         ================================================== -->
+    <section class="progetto sfondo-grigio" id="leporello">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+
+          <div class="col-12 col-md-5 offset-md-1">
+            <h3 class="titolo-progetto">Leporello Epist. VI 16</h3>
+            <p class="categoria">Editorial Design</p>
+            <p class="progetto-testo">Questo progetto è un <strong>leporello</strong> che racconta e illustra la fine di Plinio il Vecchio e la catastrofica eruzione del Vesuvio.<br>La storia è illustrata tramite scritte scomposte e diverse immagini di <strong>rocce vulcaniche</strong> che servono a rievocare lo sgretolarsi del vulcano durante l’eruzione.</p>
+          </div>
+
+          <div class="col-12 col-md-4 offset-md-1">
+            <div class="galleria">
+              <img class="galleria-img attiva" src="img/Pagina 1 leporello.jpg" alt="Copertina del leporello con una roccia vulcanica">
+              <img class="galleria-img" src="img/Pagina 2 leporello.jpg" alt="Pagina interna del leporello con il testo scomposto">
+              <img class="galleria-img" src="img/Pagina 3 leporello.jpg" alt="Pagina 3">
+              <img class="galleria-img" src="img/Pagina 4 leporello.jpg" alt="Pagina 4">
+              <img class="galleria-img" src="img/Pagina 5 leporello.jpg" alt="Pagina 5">
+              <img class="galleria-img" src="img/Pagina 6 leporello.jpg" alt="Pagina 6">
+              <img class="galleria-img" src="img/Pagina 7 leporello.jpg" alt="Pagina 7">
+              <img class="galleria-img" src="img/Pagina 8 leporello.jpg" alt="Pagina 8">
+              <img class="galleria-img" src="img/Pagina 9 leporello.jpg" alt="Pagina 9">
+              <img class="galleria-img" src="img/Pagina 10 leporello.jpg" alt="Pagina 10">
+              <img class="galleria-img" src="img/Pagina 11 leporello.jpg" alt="Pagina 11">
+              <img class="galleria-img" src="img/Pagina 12 leporello.jpg" alt="Pagina 12">
+              <img class="galleria-img" src="img/Pagina 13 leporello.jpg" alt="Pagina 13">
+              <img class="galleria-img" src="img/Pagina 14 leporello.jpg" alt="Pagina 14">
+              <button class="freccetta freccetta-sinistra" type="button" aria-label="Immagine precedente"></button>
+              <button class="freccetta freccetta-destra" type="button" aria-label="Immagine successiva"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- fine LEPORELLO EPIST. VI 16 -->
+
+    </div>
+    <!-- fine FASCICOLO -->
+
+
+    <!-- ==================================================
+         10. PASSIONI
+         1 colonna vuota + due testi da 5 colonne + 1 vuota
+         ================================================== -->
+    <section class="passioni" id="passioni">
+      <div class="container-fluid">
+
+        <!-- riga 1: titoletto e titolo, 10 colonne -->
+        <div class="row">
+          <div class="col-12 col-md-10 offset-md-1">
+            <p class="titoletto">Passioni</p>
+            <h2 class="titolo-passioni">Amo la semplicità!</h2>
+          </div>
+        </div>
+
+        <!-- riga 2: due testi da 5 colonne -->
+        <div class="row">
+          <div class="col-12 col-md-5 offset-md-1">
+            <p class="passioni-testo">Cerco sempre di dare significato alle mie idee e di introdurle tramite il design nei contesti quotidiani. Per questo mi piace progettare <strong>manifesti di comunicazione</strong>: una combinazione sapiente di spazio, colore e forma capace di catturare l'attenzione e trasmettere un messaggio forte in un singolo istante.</p>
+          </div>
+          <div class="col-12 col-md-5">
+            <p class="passioni-testo">Prediligo l'uso di <strong>caratteri tipografici semplici</strong>, puliti ed essenziali, come i classici Sans-Serif, dimostra come la vera forza visiva risieda nella chiarezza. Un carattere ben scelto non ha bisogno di ornamenti inutili: la sua struttura e la sua leggibilità parlano da sole, trasformando le parole in veri e propri elementi visivi.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- fine PASSIONI -->
+
+
+    <!-- ==================================================
+         11. CONTATTI
+         domanda 8 colonne centrate, form 8 colonne dopo 1 vuota
+         ================================================== -->
+    <section class="contatti" id="contatti">
+      <div class="container-fluid">
+
+        <div class="row">
+          <div class="col-12 col-md-8 offset-md-2">
+            <h2 class="contatti-domanda">Vuoi progettare qualcosa insieme?</h2>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 col-md-8 offset-md-1">
+            <h3 class="contatti-invito">Contattami!</h3>
+
+            <!-- il tasto Invia apre il programma di posta con il messaggio già scritto -->
+            <form action="mailto:violamongiusti05@gmail.com" method="post" enctype="text/plain">
+              <div class="row">
+                <div class="col-12 col-md-6">
+                  <label for="nome">Nome</label>
+                  <input type="text" id="nome" name="Nome" placeholder="Il tuo nome" autocomplete="given-name" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="cognome">Cognome</label>
+                  <input type="text" id="cognome" name="Cognome" placeholder="Il tuo cognome" autocomplete="family-name" required>
+                </div>
+                <div class="col-12">
+                  <label for="mail">Mail</label>
+                  <input type="email" id="mail" name="Mail" placeholder="nome@esempio.com" autocomplete="email" required>
+                </div>
+                <div class="col-12">
+                  <label for="messaggio">Messaggio</label>
+                  <textarea id="messaggio" name="Messaggio" placeholder="Raccontami la tua idea" required></textarea>
+                </div>
+                <div class="col-12">
+                  <button class="pulsante pulsante-bianco" type="submit">Invia</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- fine CONTATTI -->
+
+
+    <!-- ==================================================
+         12. FOOTER
+         info 2 colonne + logo 2 + 1 vuota + menu 2 + 2 + 2 + 1
+         ================================================== -->
+    <footer class="footer">
+      <div class="container-fluid">
+        <div class="row">
+
+          <div class="col-6 col-lg-2">
+            <ul class="footer-info">
+              <li>violamongiusti</li>
+              <li>© 2026</li>
+              <li><a href="#">Privacy policy</a></li>
+              <li><a href="#">Cookies policy</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <img class="footer-logo" src="img/logo-vm.svg" alt="Logo Viola Mongiusti">
+          </div>
+
+          <div class="col-3 col-lg-2 offset-lg-1 footer-voce"><a href="#contatti">Contatti</a></div>
+          <div class="col-3 col-lg-2 footer-voce"><a href="#about">About me</a></div>
+          <div class="col-3 col-lg-2 footer-voce"><a href="#progetti">Progetti</a></div>
+          <div class="col-3 col-lg-1 footer-voce"><a href="#passioni">Passioni</a></div>
+
+        </div>
+      </div>
+    </footer>
+    <!-- fine FOOTER -->
+
+
+    <!-- menu mobile e freccette delle gallerie -->
+    <script src="js/script.js"></script>
+
+
+  </body>
+</html>
