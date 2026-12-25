@@ -796,24 +796,41 @@ textarea:focus-visible {
   }
 
   .fascicolo {
-    --linguetta: 16px;
-    --pausa: 15vh;
+    --linguetta: 12px;
+    --pausa: 30vh;
   }
 
   .progetto {
-    padding-top: 48px;
-    padding-bottom: 48px;
+    align-items: flex-start;   /* il contenuto parte dall'alto */
+    padding-top: 22px;
+    padding-bottom: 20px;
     border-radius: 36px 36px 0 0;
   }
 
+  /* la galleria si stringe, così il progetto sta tutto nello schermo e il
+     fascicolo funziona come su computer. 290px = titolo, testo e margini;
+     svh = altezza dello schermo con la barra del browser visibile */
+  .galleria {
+    --spazio: max(190px, 100svh - var(--menu) - 5 * var(--linguetta) - 290px);
+    max-width: calc(var(--spazio) * 446 / 626);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #waxtone .galleria,
+  #occhiali .galleria {
+    max-width: calc(var(--spazio) * 1.25);   /* foto orizzontali */
+  }
+
   .titolo-progetto {
+    font-size: 26px;
     line-height: 1.2;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
 
   .categoria {
     color: #E385FF;
-    margin-bottom: 24px;
+    margin-bottom: 12px;
   }
 
   .sfondo-grigio .categoria {
@@ -821,8 +838,9 @@ textarea:focus-visible {
   }
 
   .progetto-testo {
-    line-height: 1.56;
-    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 16px;
   }
 
   .freccetta-sinistra {
